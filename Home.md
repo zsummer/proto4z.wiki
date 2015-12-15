@@ -3,6 +3,7 @@ Welcome to the proto4z wiki!
 [![Build Status](https://travis-ci.org/zsummer/proto4z.svg?branch=master)](https://travis-ci.org/zsummer/proto4z)  
 proto4z  is an efficient serialization library for C++, lua, C#, It's like Google protocol buffers.  
 proto4z是一个序列化工具库, 可以通过一次编写xml格式的数据结构, 使用genProto工具一键生成对应的C++,lua,C#的原生数据结构和对应的序列化/反序列化代码, 并且会额外生成C++使用的MYSQL增删改查的接口代码.  
+proto4z提供C++的HTTP协议处理接口.  
 
 ##example  
   
@@ -165,6 +166,7 @@ inline zsummer::proto4z::ReadStream & operator >> (zsummer::proto4z::ReadStream 
     }
 ```
 ###c# code
+**generated code**
 ```
 namespace Proto4z  
 { 
@@ -277,10 +279,21 @@ namespace Proto4z
     } 
 } 
 ```
+**test code**
+```
+    EchoPack pack = new EchoPack(null, 1.0f, "aaa");
+    pack._iarray = new TestIntegerDataArray();
+    pack._iarray.Add(new TestIntegerData(1, 2, 3));
+    pack._iarray.Add(new TestIntegerData(2, 3, 4));
+    var binData = pack.__encode().ToArray();
+    var result = new EchoPack();
+    int pos = 0;
+    result.__decode(binData, ref pos);
+```
 
 
 
 #About The Author  
 Auther: YaweiZhang  
-Mail: yawei_zhang@foxmail.com  
+Mail: yawei.zhang@foxmail.com  
 GitHub: https://github.com/zsummer  
