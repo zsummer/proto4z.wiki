@@ -74,12 +74,10 @@ dump(dr)
 ```
 
 ###c++ code  
+**generated code**
 ```
- 
 #ifndef _TESTPROTO_H_ 
 #define _TESTPROTO_H_ 
- 
- 
 struct TestIntegerData //测试  
 { 
     unsigned int _uint;  
@@ -107,15 +105,14 @@ inline zsummer::proto4z::WriteStream & operator << (zsummer::proto4z::WriteStrea
 } 
 inline zsummer::proto4z::ReadStream & operator >> (zsummer::proto4z::ReadStream & rs, TestIntegerData & data) 
 { 
-        rs >> data._uint;  
-        rs >> data._i64;  
-        rs >> data._ui64;  
+    rs >> data._uint;  
+    rs >> data._i64;  
+    rs >> data._ui64;  
     return rs; 
 } 
  
  
 typedef std::vector<TestIntegerData> TestIntegerDataArray;  
- 
 struct EchoPack 
 { 
     static const unsigned short GetProtoID() { return 30000;} 
@@ -143,16 +140,30 @@ inline zsummer::proto4z::WriteStream & operator << (zsummer::proto4z::WriteStrea
 } 
 inline zsummer::proto4z::ReadStream & operator >> (zsummer::proto4z::ReadStream & rs, EchoPack & data) 
 { 
-        rs >> data._iarray;  
-        rs >> data._f;  
-        rs >> data._s;  
+    rs >> data._iarray;  
+    rs >> data._f;  
+    rs >> data._s;  
     return rs; 
 } 
- 
 #endif 
-
 ```
-
+**test code**
+```
+    try
+    {
+        WriteStream ws(100);
+        EchoPack echo({ { 1, 2, 3 }, { 2, 8, 0 } }, 1.0f, "a");
+        ws << echo;
+        ReadStream rs(ws.getStream(), ws.getStreamLen());
+        EchoPack result;
+        rs >> result;
+        cout << "success" << endl;
+    }
+    catch (std::runtime_error & e)
+    {
+        cout << "error:" << e.what() << endl;
+    }
+```
 ###c# code
 ```
 namespace Proto4z  
