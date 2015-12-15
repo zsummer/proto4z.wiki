@@ -69,6 +69,42 @@ dump(dr)
         cout << "error:" << e.what() << endl;
     }
 ```
+**test sql build, load, select, insert, del code**
+```
+    zsummer::mysql::DBHelper helper;
+    helper.init("127.0.0.1", 3306, "info", "root", "123");
+    if (!helper.connect())
+    {
+        return -1;
+    }
+    auto buidsqls = TestIntegerData_BUILD();
+    auto result = helper.query(buidsqls.at(0));
+    if (result->getErrorCode() != zsummer::mysql::QEC_SUCCESS) //need create table  
+    {
+        if (helper.query(buidsqls.at(1))->getErrorCode() != zsummer::mysql::QEC_SUCCESS)
+        {
+            return -2; //create tables failed 
+        }
+    }
+    auto insertSql = TestIntegerData_INSERT(TestIntegerData(12, 23, 1));
+    if (helper.query(insertSql)->getErrorCode() != zsummer::mysql::QEC_SUCCESS)
+    {
+        return -3;
+    }
+    auto selectSql = TestIntegerData_SELECT(12, 23);//double key 
+    result = helper.query(insertSql);
+    if (result->getErrorCode() != zsummer::mysql::QEC_SUCCESS)
+    {
+        return -4;
+    }
+    while (result->haveRow())
+    {
+        TestIntegerData td;
+        *result >> td._uint;
+        *result >> td._i64;
+        *result >> td._ui64;
+    }
+```
 **test http serializable/deserialize code. (和模板配置无关)**
 ```
     TestHTTP th;
